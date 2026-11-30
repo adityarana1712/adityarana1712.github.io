@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Rana — Python & AI Systems Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. HIGH-TECH HUD & TERMINAL DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg: #05080f;
+      --bg-elevated: #090e1a;
+      --surface: rgba(13, 19, 33, 0.78);
+      --surface-solid: #0d1321;
+      --surface-hover: rgba(20, 30, 52, 0.92);
+      --border: rgba(56, 189, 248, 0.18);
+      --border-strong: rgba(0, 240, 255, 0.48);
+      --grid-line: rgba(0, 240, 255, 0.045);
+      --grid-dot: rgba(0, 240, 255, 0.16);
+      --text: #eef4fc;
+      --text-muted: #8a9bb5;
+      --accent: #00f0ff;
+      --accent-secondary: #6366f1;
+      --accent-glow: rgba(0, 240, 255, 0.14);
+      --accent-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+      --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --danger: #f43f5e;
+      --terminal-header: #080c16;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elevated: #e2e8f0;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(2, 132, 199, 0.55);
+      --grid-line: rgba(2, 132, 199, 0.06);
+      --grid-dot: rgba(2, 132, 199, 0.22);
+      --text: #090d16;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-secondary: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.1);
+      --accent-shadow: 0 8px 24px rgba(2, 132, 199, 0.12);
+      --green: #059669;
+      --green-glow: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --danger: #e11d48;
+      --terminal-header: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & TECHNICAL BLUEPRINT BACKGROUND
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.09), transparent 42%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 24px 24px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 12px 12px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       3. HUD CORNER BRACKETS & GLASSMORPHIC CARDS
+       ========================================================================== */
+    .hud-frame {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      transition: border-color 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+
+    .hud-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+      border-top-left-radius: 10px;
+    }
+
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent-secondary);
+      border-right: 2px solid var(--accent-secondary);
+      border-bottom-right-radius: 10px;
+    }
+
+    .hud-frame:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--accent-shadow);
+    }
+
+    .hud-frame:hover::before,
+    .hud-frame:hover::after {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       4. TOP HUD TELEMETRY NAVBAR
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .sys-telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--green-glow);
+      border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION & INTERACTIVE NETWORK CANVAS
+       ========================================================================== */
+    .hero-wrapper {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .hero {
+      padding: 80px 0 68px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hud-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 880px;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 740px;
+      margin-bottom: 32px;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .telemetry-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .telemetry-chip strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Recruiter Action Bar & High-Tech Buttons */
+    .recruiter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 100%);
+      color: #030712;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      color: #030712;
+      filter: brightness(1.06);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+
+    /* ==========================================================================
+       6. SECTION HEADERS & ENGINEERING EDGE GRID
+       ========================================================================== */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.05rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 38px;
+      font-size: 0.98rem;
+    }
+
+    .edge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       7. PROJECT FILTERING & SYSTEM ARCHITECTURE DIAGRAMS
+       ========================================================================== */
+    .project-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .project-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    @media (max-width: 840px) {
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .proj-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-glow);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .proj-summary {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .proj-tradeoff {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      color: var(--text-muted);
+    }
+
+    .proj-tradeoff strong {
+      color: var(--text);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Animated Node-Based System Pipeline */
+    .pipeline-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pipeline-title {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pipeline-title span:last-child {
+      color: var(--green);
+    }
+
+    .node {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover .node {
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    }
+
+    .node span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .node span:first-child::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .node span:last-child {
+      color: var(--accent);
+      font-size: 0.73rem;
+      text-align: right;
+    }
+
+    .arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 20px;
+      position: relative;
+      color: var(--accent);
+      font-size: 0.82rem;
+    }
+
+    .arrow::before {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-secondary));
+      opacity: 0.55;
+    }
+
+    .arrow span {
+      background: var(--bg);
+      padding: 0 4px;
+      z-index: 1;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE ENGINEERING SANDBOX (TERMINAL & CANVAS)
+       ========================================================================== */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 840px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lab-panel {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .terminal-bar {
+      background: var(--terminal-header);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .term-dot.red { background: #ef4444; }
+    .term-dot.amber { background: #f59e0b; }
+    .term-dot.green { background: #10b981; }
+
+    .lab-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .lab-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 155px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .code-console {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      min-height: 230px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    .badge-fail {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .badge-pass {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Filter Alchemist Sandbox */
+    .canvas-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    canvas#filterCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+    }
+
+    .sandbox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       9. EXPERIENCE & EDUCATION TIMELINE
+       ========================================================================== */
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 768px) {
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tl-item {
+      padding: 24px;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tl-role {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .tl-org {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .tl-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .tl-list li {
+      margin-bottom: 6px;
+    }
+
+    .tl-list strong {
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       10. FOOTER & TOAST NOTIFICATION
+       ========================================================================== */
+    footer {
+      padding: 48px 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: var(--accent);
+      color: #030712;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform: translateY(8px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top HUD Telemetry Header -->
+  <header>
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="#" class="brand">aditya<span>.rana</span> // SYS_v2.6</a>
+        <span class="sys-telemetry">
+          <span class="pulse" style="width:6px;height:6px;" aria-hidden="true"></span>
+          SYS.STATUS: ONLINE | REMOTE_READY
+        </span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#edge">01.Advantage</a>
+        <a href="#projects">02.Systems</a>
+        <a href="#lab">03.Sandbox</a>
+        <a href="#background">04.Log</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light or Dark Theme">☀ SCHEMATIC</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive Node-Network Canvas -->
+  <div class="hero-wrapper">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <main class="container">
+      <section class="hero" style="border-bottom: none;">
+        <div class="hud-kicker">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>NODE_READY // IMMEDIATE ONBOARDING • SOFTWARE &amp; AI ENGINEERING</span>
+        </div>
+        <h1>
+          Python &amp; AI Systems Developer building <span class="highlight">zero-bloat desktop tools</span>, vision pipelines, and hardened LLM apps.
+        </h1>
+        <p class="hero-sub">
+          MCA Graduate (7.67 CGPA) focused on standalone software engineering, OpenCV computer vision, automated Pandas data validation, and structured Gemini API workflows—built from first principles without unnecessary framework overhead.
+        </p>
+
+        <div class="telemetry-strip">
+          <div class="telemetry-chip">RUNTIME: <strong>Python / OpenCV / Gemini API</strong></div>
+          <div class="telemetry-chip">ARCHITECTURE: <strong>Zero-Flask Native Desktop &amp; Android</strong></div>
+          <div class="telemetry-chip">DATA_OPS: <strong>Pandas Validation &amp; Evals</strong></div>
+        </div>
+
+        <div class="recruiter-bar">
+          <a href="#projects" class="btn btn-primary">Inspect Architecture ↓</a>
+          <button class="btn" id="copyEmailBtn" type="button">📋 Copy Email (aditya949rana@gmail.com)</button>
+          <a href="https://github.com/adityarana1712" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/adityarana1712/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="container">
+
+    <!-- Section 01: System Advantage -->
+    <section id="edge">
+      <div class="section-label">// 01. SYSTEM_ADVANTAGE</div>
+      <h2>Systems Thinking Over Wrapper Scripts</h2>
+      <p class="section-desc">
+        Most fresher portfolios stop at notebook imports. I architect complete, stateful applications that manage memory, local persistence, and deterministic AI outputs.
+      </p>
+
+      <div class="edge-grid">
+        <div class="card hud-frame">
+          <div class="card-header-row">
+            <span class="card-tag">ZERO-BLOAT ARCHITECTURE</span>
+            <span class="card-index">MOD_01</span>
+          </div>
+          <h3>Native Desktop &amp; Mobile Execution</h3>
+          <p>
+            Built real-time OpenCV facial recognition with an HTML/CSS desktop bridge without Flask, and native Android conversational apps in Python/Flet with local state persistence.
+          </p>
+        </div>
+
+        <div class="card hud-frame">
+          <div class="card-header-row">
+            <span class="card-tag">PROMPT HARDENING &amp; EVALS</span>
+            <span class="card-index">MOD_02</span>
+          </div>
+          <h3>Deterministic LLM Engineering</h3>
+          <p>
+            Experienced in Zero-Shot, Few-Shot, and Chain-of-Thought prompting—enforcing strict output schemas, persona consistency, and hallucination guardrails in production apps.
+          </p>
+        </div>
+
+        <div class="card hud-frame">
+          <div class="card-header-row">
+            <span class="card-tag">DATA &amp; AUTOMATION</span>
+            <span class="card-index">MOD_03</span>
+          </div>
+          <h3>Validated Data Pipelines</h3>
+          <p>
+            Hands-on industry internship experience building automated Python/Pandas validation checks and model evaluation workflows that catch schema anomalies before downstream runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Deployed Systems & Architecture -->
+    <section id="projects">
+      <div class="section-label">// 02. DEPLOYED_SYSTEMS</div>
+      <h2>Featured Engineering Case Studies</h2>
+      <p class="section-desc">
+        Filter by domain to inspect system architecture, technical trade-offs, and implementation stacks.
+      </p>
+
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn active" type="button" data-filter="all">All Systems (6)</button>
+        <button class="filter-btn" type="button" data-filter="ai">AI &amp; FinOps</button>
+        <button class="filter-btn" type="button" data-filter="cv">Vision &amp; Desktop</button>
+        <button class="filter-btn" type="button" data-filter="game">Game &amp; Graphics Engine</button>
+      </div>
+
+      <div class="project-list">
+
+        <!-- Project 1: AI-Powered Cloud FinOps Cost Optimization Agent -->
+        <article class="project-card hud-frame" data-category="ai data">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">AI-Powered Cloud FinOps Cost Optimization Agent</h3>
+              <span class="proj-badge">Cloud FinOps • GenAI</span>
+            </div>
+            <p class="proj-summary">
+              Autonomous Cloud Financial Operations (FinOps) pipeline in Python that ingests infrastructure telemetry, detects underutilized VMs/RDS (&lt;5% CPU) and zombie storage volumes (30+ days idle), quantifies monthly/annual waste via Pandas, and generates CFO-ready optimization briefs using Google GenAI SDK (<code>gemini-3.8-flash</code>). Includes a zero-setup enterprise workload simulator.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Decoupled deterministic Pandas threshold detection and ROI aggregation from LLM narrative generation—eliminating arithmetic hallucinations while translating raw utilization logs into executive-grade financial strategies.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python 3.11+</span>
+              <span class="tech-pill">Pandas</span>
+              <span class="tech-pill">Google GenAI SDK</span>
+              <span class="tech-pill">gemini-3.8-flash</span>
+              <span class="tech-pill">Telemetry Simulation</span>
+            </div>
+            <a href="https://github.com/adityarana1712/cloud-finops-cost-agent" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="Cloud FinOps Agent 4-Step Pipeline">
+            <div class="pipeline-title"><span>PIPELINE // CLOUD_FINOPS</span><span>ZERO_HALLUCINATION</span></div>
+            <div class="node"><span>1. Telemetry Ingestion</span><span>Mock / Cloud Logs</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Waste Detection Engine</span><span>Pandas &lt;5% CPU / 30d Idle</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Financial Impact Modeling</span><span>Monthly &amp; Annual ROI</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Executive Brief Synthesis</span><span>gemini-3.8-flash SDK</span></div>
+          </div>
+        </article>
+
+        <!-- Project 2: Contra: Operation Red Falcon (HD 2D) -->
+        <article class="project-card hud-frame" data-category="game">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">Contra: Operation Red Falcon (HD 2D)</h3>
+              <span class="proj-badge">Zero-Asset Pygame Engine</span>
+            </div>
+            <p class="proj-summary">
+              Single-file run-and-gun action engine built purely in Python and Pygame with zero external sprites or audio files. Features quarter-res real-time 2D dynamic lighting (<code>BLEND_RGB_MULT</code>), procedural jungle/biomechanical textures, weather physics, 2 boss stages, 360° mouse aiming, tactical dash i-frames, and runtime waveform audio synthesis.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Engineered a quarter-resolution multiplicative lightmap (<code>BLEND_RGB_MULT</code>) and an on-the-fly PCM audio synthesizer (<code>array</code> + <code>pygame.mixer</code>) inside one self-contained Python script—delivering atmospheric 60-FPS dynamic lighting and retro SFX without external assets.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Pygame (BLEND_RGB_MULT)</span>
+              <span class="tech-pill">Procedural Textures &amp; Lighting</span>
+              <span class="tech-pill">array + pygame.mixer Synth</span>
+              <span class="tech-pill">360° Aim &amp; Dash Physics</span>
+            </div>
+            <a href="https://github.com/adityarana1712/contra-red-falcon-2d" target="_blank" rel="noopener noreferrer" class="btn">View Repo (contra-red-falcon-2d) ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="Contra Operation Red Falcon 4-Step Pipeline">
+            <div class="pipeline-title"><span>ENGINE // RED_FALCON_2D</span><span>ZERO_ASSET_SINGLE_FILE</span></div>
+            <div class="node"><span>1. Procedural Texture Bake</span><span>Python / Pygame Surfaces</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. 60-FPS Physics &amp; 360° Aim</span><span>Dash i-Frames &amp; Arsenal</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Quarter-Res Lightmap</span><span>BLEND_RGB_MULT Pass</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Runtime Audio Synthesis</span><span>array + pygame.mixer</span></div>
+          </div>
+        </article>
+
+        <!-- Project 3: FaceRec -->
+        <article class="project-card hud-frame" data-category="cv">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">FaceRec</h3>
+              <span class="proj-badge">Windows Desktop</span>
+            </div>
+            <p class="proj-summary">
+              Multi-stage computer vision desktop software performing live face detection, identity recognition, and age/gender estimation directly from local camera streams.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Eliminated Flask server overhead by bridging OpenCV inference directly to a lightweight native HTML/CSS desktop UI—cutting cold-start latency and memory footprint.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">OpenCV Haar + LBPH + DNN</span>
+              <span class="tech-pill">NumPy</span>
+              <span class="tech-pill">HTML/CSS Native UI</span>
+            </div>
+            <a href="https://github.com/adityarana1712/FaceRec-Release" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="FaceRec 4-Step Pipeline">
+            <div class="pipeline-title"><span>PIPELINE // FACEREC</span><span>NO_FLASK_BRIDGE</span></div>
+            <div class="node"><span>1. Frame Capture &amp; Prep</span><span>OpenCV VideoCapture</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Face Localization</span><span>Haar Cascade</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Recognition &amp; Demographics</span><span>LBPH + DNN</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Native Desktop Render</span><span>HTML/CSS Interface</span></div>
+          </div>
+        </article>
+
+        <!-- Project 4: Dixit (v4) -->
+        <article class="project-card hud-frame" data-category="ai">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">Dixit (v4)</h3>
+              <span class="proj-badge">Android • Python</span>
+            </div>
+            <p class="proj-summary">
+              Mobile conversational AI engineered with custom Hinglish &amp; Mandyali dialect grounding, asynchronous response flows, and local state persistence across sessions.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Designed structured system-instruction guardrails and local state persistence so the app preserves authentic regional tone and chat context across restarts.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Flet</span>
+              <span class="tech-pill">Gemini API</span>
+              <span class="tech-pill">Hinglish &amp; Mandyali Dialect</span>
+              <span class="tech-pill">Local State Persistence</span>
+            </div>
+            <a href="https://github.com/adityarana1712" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="Dixit v4 4-Step Pipeline">
+            <div class="pipeline-title"><span>RUNTIME // DIXIT_V4</span><span>STATEFUL_MOBILE</span></div>
+            <div class="node"><span>1. User Prompt Input</span><span>Flet Mobile UI</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Context &amp; Memory Load</span><span>Local State Store</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Dialect &amp; Persona Lock</span><span>Hinglish / Mandyali</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Model Response &amp; Save</span><span>Gemini API + Disk</span></div>
+          </div>
+        </article>
+
+        <!-- Project 5: AI Story & Document Narration Studio -->
+        <article class="project-card hud-frame" data-category="ai">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">AI Story &amp; Document Narration Studio</h3>
+              <span class="proj-badge">Desktop App</span>
+            </div>
+            <p class="proj-summary">
+              Standalone desktop studio combining multi-strategy prompt templates (Zero-Shot, Few-Shot, CoT) with PDF text extraction and offline text-to-speech narration.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Integrated PyMuPDF extraction and local <code>pyttsx3</code> TTS inside a responsive <code>ttkbootstrap</code> desktop interface so users can read or listen to generated stories offline.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Gemini API</span>
+              <span class="tech-pill">ttkbootstrap</span>
+              <span class="tech-pill">PyMuPDF</span>
+              <span class="tech-pill">pyttsx3 TTS</span>
+              <span class="tech-pill">Zero / Few-Shot / CoT</span>
+            </div>
+            <a href="https://github.com/adityarana1712/Prompt-Engineering-Story-App" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="AI Story Studio 4-Step Pipeline">
+            <div class="pipeline-title"><span>FLOW // NARRATION_STUDIO</span><span>MULTI_STRATEGY</span></div>
+            <div class="node"><span>1. Document / Seed Ingest</span><span>PyMuPDF Extraction</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Prompt Strategy Selection</span><span>Zero / Few-Shot / CoT</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Story Synthesis</span><span>Gemini API</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Local Audio Playback</span><span>pyttsx3 TTS + UI</span></div>
+          </div>
+        </article>
+
+        <!-- Project 6: Filter Alchemist -->
+        <article class="project-card hud-frame" data-category="cv game">
+          <div>
+            <div class="proj-header">
+              <h3 class="proj-title">Filter Alchemist — Non-Destructive Image Workbench</h3>
+              <span class="proj-badge">Desktop • Command Pattern</span>
+            </div>
+            <p class="proj-summary">
+              A desktop image-filtering studio built on a Command-Pattern undo/redo stack in CustomTkinter and Pillow, enabling reversible pixel transformations, convolution filters, and deterministic history traversal.
+            </p>
+            <div class="proj-tradeoff">
+              <strong>Key Engineering Decision:</strong> Encapsulated image operations with the Command Pattern for O(1) Undo/Redo history navigation and clean separation between pixel buffer logic and GUI rendering.
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Pillow</span>
+              <span class="tech-pill">CustomTkinter</span>
+              <span class="tech-pill">Command Pattern</span>
+            </div>
+            <a href="https://github.com/adityarana1712/ImageClassifierApp" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
+          </div>
+
+          <div class="pipeline-box" aria-label="Filter Alchemist 4-Step Pipeline">
+            <div class="pipeline-title"><span>ENGINE // STATE_STACK</span><span>COMMAND_PATTERN</span></div>
+            <div class="node"><span>1. Pixel Buffer Init</span><span>Pillow Image Surface</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Command Execution</span><span>Filter / Kernel Transform</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. History Stack Record</span><span>Undo / Redo Pointer</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Viewport Refresh</span><span>CustomTkinter Canvas</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 03: Live Interactive Sandbox -->
+    <section id="lab">
+      <div class="section-label">// 03. LIVE_SANDBOX</div>
+      <h2>Interactive Engineering Sandbox</h2>
+      <p class="section-desc">
+        Test two of my core technical workflows directly in your browser—zero backend required.
+      </p>
+
+      <div class="lab-grid">
+
+        <!-- Tool 1: Prompt Hardening Terminal -->
+        <div class="lab-panel hud-frame">
+          <div class="terminal-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span class="term-dot red"></span>
+              <span class="term-dot amber"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <span>prompt_guardrail_eval.py — bash</span>
+          </div>
+          <div class="lab-body">
+            <div>
+              <span class="card-tag">PROMPT ENGINEERING LAB</span>
+              <h3 style="font-family: var(--font-display); margin: 4px 0 8px;">Prompt Hardening Comparison</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">
+                Switch between a fragile Zero-Shot prompt and a schema-enforced Chain-of-Thought prompt.
+              </p>
+              <div class="lab-tabs" role="tablist" aria-label="Prompt Strategy Modes">
+                <button class="tab-btn active" type="button" data-prompt="zeroshot">1. Naive Zero-Shot (Fragile)</button>
+                <button class="tab-btn" type="button" data-prompt="cot">2. Hardened CoT + JSON Schema</button>
+              </div>
+            </div>
+            <div class="code-console" id="promptConsole" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Filter Alchemist Pixel Engine -->
+        <div class="lab-panel hud-frame">
+          <div class="terminal-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span class="term-dot red"></span>
+              <span class="term-dot amber"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <span>filter_alchemist_stack.py — pillow_sim</span>
+          </div>
+          <div class="lab-body">
+            <div>
+              <span class="card-tag">FILTER ALCHEMIST ENGINE</span>
+              <h3 style="font-family: var(--font-display); margin: 4px 0 8px;">Interactive Canvas &amp; Undo/Redo Stack</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">
+                Apply pixel filters and navigate backward or forward through the Command-Pattern history stack.
+              </p>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="filterCanvas" width="380" height="160"></canvas>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); margin-top: 8px;" id="stackStatus">
+                History Stack: [Original] (Index 0 / 0)
+              </div>
+            </div>
+            <div class="sandbox-controls">
+              <button class="mini-btn" type="button" onclick="applyFilter('invert')">Invert</button>
+              <button class="mini-btn" type="button" onclick="applyFilter('contrast')">High-Contrast</button>
+              <button class="mini-btn" type="button" onclick="applyFilter('cyan')">Cyan Tint</button>
+              <button class="mini-btn" type="button" onclick="initCanvasScene()">Reset</button>
+              <button class="mini-btn" type="button" onclick="undoFilter()">↩ Undo</button>
+              <button class="mini-btn" type="button" onclick="redoFilter()">↪ Redo</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 04: Execution Log (Experience & Education) -->
+    <section id="background">
+      <div class="section-label">// 04. EXECUTION_LOG</div>
+      <h2>Career Timeline &amp; Academic Foundations</h2>
+      <p class="section-desc">
+        Industry internship experience in Python data/ML workflows, enterprise process operations, and formal computer science degrees.
+      </p>
+
+      <div class="timeline">
+        <div class="tl-item hud-frame">
+          <div class="tl-date">JAN 2025 — JUN 2025</div>
+          <div class="tl-role">Python Developer Intern (AI/ML &amp; Data Science)</div>
+          <div class="tl-org">Excellence Technology</div>
+          <ul class="tl-list">
+            <li>Built automated Python &amp; Pandas data preprocessing and validation scripts to catch missing or malformed records early.</li>
+            <li>Developed reproducible ML evaluation workflows using NumPy and Scikit-learn to measure model performance across splits.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item hud-frame">
+          <div class="tl-date">NOV 2025 — MAR 2026</div>
+          <div class="tl-role">Analyst</div>
+          <div class="tl-org">eClerx</div>
+          <ul class="tl-list">
+            <li>Performed structured data analysis, quality verification, and SLA-driven reporting under strict accuracy standards.</li>
+            <li>Reinforced disciplined root-cause checking and clear technical documentation habits.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item hud-frame">
+          <div class="tl-date">ACADEMIC DEGREES, CERTIFICATIONS &amp; CORE STACK</div>
+          <div class="tl-role">MCA (7.67 CGPA) • BCA (8.37 CGPA) • 3-Year Diploma in Computer Science</div>
+          <div class="tl-org">NPTEL &amp; Skill Nation Certified</div>
+          <ul class="tl-list">
+            <li><strong>Certifications:</strong> NPTEL Python for Data Science &amp; Skill Nation Power BI / Business Intelligence.</li>
+            <li><strong>Core Stack:</strong> Python, C, SQL, Bash, OpenCV, Pandas, NumPy, Scikit-learn, Pytest, Pygame, Flet, CustomTkinter, Gemini API.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item hud-frame">
+          <div class="tl-date">TARGET ROLES &amp; DIRECT CONTACT</div>
+          <div class="tl-role">Python Developer • AI/ML Engineer • Software Engineer</div>
+          <div class="tl-org">Open to Remote &amp; Hybrid / Relocation Opportunities</div>
+          <ul class="tl-list">
+            <li><strong>Email:</strong> aditya949rana@gmail.com</li>
+            <li><strong>Phone:</strong> +91 7018320718</li>
+            <li><strong>GitHub:</strong> github.com/adityarana1712 • <strong>LinkedIn:</strong> linkedin.com/in/adityarana1712/</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer & Toast Notification -->
+  <footer class="container">
+    <p>ADITYA RANA // PYTHON &amp; AI SYSTEMS DEVELOPER • aditya949rana@gmail.com • +91 7018320718</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
+  <script>
+    /* ==========================================================================
+       1. THEME TOGGLE (DARK CYBER-HUD <-> LIGHT SCHEMATIC)
+       ========================================================================== */
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙 CYBER_DARK' : '☀ SCHEMATIC';
+    });
+
+    /* ==========================================================================
+       2. COPY EMAIL WITH TOAST NOTIFICATION
+       ========================================================================== */
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    const emailAddress = 'aditya949rana@gmail.com';
+
+    function triggerToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(emailAddress);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailAddress;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        triggerToast(`COPIED: ${emailAddress}`);
+      } catch (err) {
+        triggerToast(`EMAIL: ${emailAddress}`);
+      }
+    });
+
+    /* ==========================================================================
+       3. PROJECT CATEGORY FILTERING
+       ========================================================================== */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selectedFilter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const categories = card.dataset.category.split(' ');
+          const matches = selectedFilter === 'all' || categories.includes(selectedFilter);
+          card.style.display = matches ? 'grid' : 'none';
+        });
+      });
+    });
+
+    /* ==========================================================================
+       4. PROMPT ENGINEERING LAB CONSOLE
+       ========================================================================== */
+    const promptOutputs = {
+      zeroshot: `<span class="badge-fail">[PROMPT — NAIVE ZERO-SHOT]</span>
+"Parse this candidate note: '6-month Python/Pandas intern at Excellence Tech; built OpenCV & Flet apps.'"
+
+<span class="badge-fail">[FRAGILE LLM RESPONSE]</span>
+Sure! Here is a summary:
+The candidate has 6 years of experience and knows Flask, TensorFlow, and React. Let me know if you need anything else!
+
+<span class="badge-fail">[FAILURE MODES]</span>
+• Hallucinates unmentioned tools (Flask, TensorFlow, React)
+• Confuses "6-month" internship with "6 years"
+• Adds conversational prose that breaks strict JSON parsing`,
+
+      cot: `<span class="badge-pass">[PROMPT — HARDENED CoT + STRICT JSON SCHEMA]</span>
+System: Extract ONLY explicitly stated facts. Normalize durations to integer months. Never infer unstated frameworks. Return strictly valid JSON.
+
+<span class="badge-pass">[HARDENED OUTPUT]</span>
+{
+  "chain_of_thought": "Explicitly found '6-month' internship at Excellence Technology; skills listed are Python, Pandas, OpenCV, Flet.",
+  "experience_months": 6,
+  "verified_skills": ["Python", "Pandas", "OpenCV", "Flet"],
+  "hallucinated_items_blocked": true
+}
+
+<span class="badge-pass">[GUARANTEE]</span>
+• Schema-valid JSON ready for downstream ingestion
+• Zero hallucinated libraries or inflated tenure`
+    };
+
+    const promptConsole = document.getElementById('promptConsole');
+    promptConsole.innerHTML = promptOutputs.zeroshot;
+
+    document.querySelectorAll('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        promptConsole.innerHTML = promptOutputs[tab.dataset.prompt];
+      });
+    });
+
+    /* ==========================================================================
+       5. FILTER ALCHEMIST INTERACTIVE CANVAS & COMMAND HISTORY STACK
+       ========================================================================== */
+    const canvas = document.getElementById('filterCanvas');
+    const ctx = canvas.getContext('2d');
+    const stackStatus = document.getElementById('stackStatus');
+
+    let stackSnapshots = [];
+    let stackLabels = ['Original'];
+    let stackPointer = 0;
+
+    function renderStackIndicator() {
+      const visibleTrail = stackLabels.slice(0, stackPointer + 1).join(' → ');
+      stackStatus.textContent = `History Stack: [${visibleTrail}] (Index ${stackPointer} / ${stackSnapshots.length - 1})`;
+    }
+
+    function initCanvasScene() {
+      try {
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, '#05080f');
+        gradient.addColorStop(0.52, '#0284c7');
+        gradient.addColorStop(1, '#10b981');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Technical grid overlay inside buffer
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
+        ctx.lineWidth = 1;
+        for (let x = 20; x < canvas.width; x += 32) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.2)';
+        ctx.beginPath();
+        ctx.arc(84, 80, 38, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText('FILTER_ALCHEMIST // PIXEL_BUFFER', 36, 84);
+
+        stackSnapshots = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
+        stackLabels = ['Original'];
+        stackPointer = 0;
+        renderStackIndicator();
+      } catch (err) {
+        stackStatus.textContent = 'Canvas buffer unavailable in this browser context.';
+      }
+    }
+
+    function applyFilter(filterType) {
+      try {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+
+        for (let i = 0; i < pixels.length; i += 4) {
+          const r = pixels[i];
+          const g = pixels[i + 1];
+          const b = pixels[i + 2];
+
+          if (filterType === 'invert') {
+            pixels[i] = 255 - r;
+            pixels[i + 1] = 255 - g;
+            pixels[i + 2] = 255 - b;
+          } else if (filterType === 'contrast') {
+            const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+            const boosted = luminance > 120 ? Math.min(255, luminance * 1.25) : Math.max(0, luminance * 0.45);
+            pixels[i] = boosted;
+            pixels[i + 1] = boosted;
+            pixels[i + 2] = boosted;
+          } else if (filterType === 'cyan') {
+            pixels[i] = Math.max(0, r * 0.35);
+            pixels[i + 1] = Math.min(255, g * 1.2 + 20);
+            pixels[i + 2] = Math.min(255, b * 1.35 + 30);
+          }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+
+        stackSnapshots = stackSnapshots.slice(0, stackPointer + 1);
+        stackLabels = stackLabels.slice(0, stackPointer + 1);
+
+        const labelMap = {
+          invert: 'Invert',
+          contrast: 'High-Contrast',
+          cyan: 'Cyan Tint'
+        };
+
+        stackSnapshots.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        stackLabels.push(labelMap[filterType] || filterType);
+        stackPointer++;
+        renderStackIndicator();
+      } catch (err) {
+        triggerToast('Unable to modify pixel buffer.');
+      }
+    }
+
+    function undoFilter() {
+      if (stackPointer > 0) {
+        stackPointer--;
+        ctx.putImageData(stackSnapshots[stackPointer], 0, 0);
+        renderStackIndicator();
+      }
+    }
+
+    function redoFilter() {
+      if (stackPointer < stackSnapshots.length - 1) {
+        stackPointer++;
+        ctx.putImageData(stackSnapshots[stackPointer], 0, 0);
+        renderStackIndicator();
+      }
+    }
+
+    /* ==========================================================================
+       6. HERO AMBIENT NODE-NETWORK CANVAS (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    const heroCanvas = document.getElementById('heroCanvas');
+    const hCtx = heroCanvas.getContext('2d');
+    let nodes = [];
+
+    function resizeHeroCanvas() {
+      const rect = heroCanvas.parentElement.getBoundingClientRect();
+      heroCanvas.width = rect.width;
+      heroCanvas.height = rect.height;
+
+      const count = Math.min(38, Math.max(16, Math.floor(rect.width / 34)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * heroCanvas.width,
+        y: Math.random() * heroCanvas.height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.6 + 1.2
+      }));
+    }
+
+    function animateHeroNetwork() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const nodeColor = isDark ? 'rgba(0, 240, 255, 0.55)' : 'rgba(2, 132, 199, 0.45)';
+      const lineBase = isDark ? '0, 240, 255' : '2, 132, 199';
+
+      hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > heroCanvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > heroCanvas.height) n.vy *= -1;
+
+        hCtx.fillStyle = nodeColor;
+        hCtx.beginPath();
+        hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        hCtx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            const alpha = (1 - dist / 135) * 0.22;
+            hCtx.strokeStyle = `rgba(${lineBase}, ${alpha.toFixed(3)})`;
+            hCtx.lineWidth = 1;
+            hCtx.beginPath();
+            hCtx.moveTo(n.x, n.y);
+            hCtx.lineTo(m.x, m.y);
+            hCtx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateHeroNetwork);
+    }
+
+    window.addEventListener('resize', resizeHeroCanvas);
+
+    window.onload = function () {
+      initCanvasScene();
+      resizeHeroCanvas();
+      animateHeroNetwork();
+    };
+  </script>
+</body>
+</html>
