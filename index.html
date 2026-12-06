@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       1. HIGH-TECH HUD & TERMINAL DESIGN TOKENS
+1. HIGH-TECH HUD & TERMINAL DESIGN TOKENS
        ========================================================================== */
     :root {
       --bg: #05080f;
@@ -61,7 +61,7 @@
     }
 
     /* ==========================================================================
-       2. BASE RESET & TECHNICAL BLUEPRINT BACKGROUND
+2. BASE RESET & TECHNICAL BLUEPRINT BACKGROUND
        ========================================================================== */
     * {
       box-sizing: border-box;
@@ -114,7 +114,7 @@
     }
 
     /* ==========================================================================
-       3. HUD CORNER BRACKETS & GLASSMORPHIC CARDS
+3. HUD CORNER BRACKETS & GLASSMORPHIC CARDS
        ========================================================================== */
     .hud-frame {
       position: relative;
@@ -164,7 +164,7 @@
     }
 
     /* ==========================================================================
-       4. TOP HUD TELEMETRY NAVBAR
+4. TOP HUD TELEMETRY NAVBAR
        ========================================================================== */
     header {
       position: sticky;
@@ -260,7 +260,7 @@
     }
 
     /* ==========================================================================
-       5. HERO SECTION & INTERACTIVE NETWORK CANVAS
+5. HERO SECTION & INTERACTIVE NETWORK CANVAS
        ========================================================================== */
     .hero-wrapper {
       position: relative;
@@ -406,7 +406,7 @@
     }
 
     /* ==========================================================================
-       6. SECTION HEADERS & ENGINEERING EDGE GRID
+6. SECTION HEADERS & ENGINEERING EDGE GRID
        ========================================================================== */
     section {
       padding: 72px 0;
@@ -486,7 +486,7 @@
     }
 
     /* ==========================================================================
-       7. PROJECT FILTERING & SYSTEM ARCHITECTURE DIAGRAMS
+7. PROJECT FILTERING & SYSTEM ARCHITECTURE DIAGRAMS
        ========================================================================== */
     .project-filters {
       display: flex;
@@ -705,7 +705,7 @@
     }
 
     /* ==========================================================================
-       8. INTERACTIVE ENGINEERING SANDBOX (TERMINAL & CANVAS)
+8. INTERACTIVE ENGINEERING SANDBOX (TERMINAL & CANVAS)
        ========================================================================== */
     .lab-grid {
       display: grid;
@@ -860,7 +860,7 @@
     }
 
     /* ==========================================================================
-       9. EXPERIENCE & EDUCATION TIMELINE
+9. EXPERIENCE & EDUCATION TIMELINE
        ========================================================================== */
     .timeline {
       display: grid;
@@ -914,7 +914,7 @@
     }
 
     /* ==========================================================================
-       10. FOOTER & TOAST NOTIFICATION
+10. FOOTER & TOAST NOTIFICATION
        ========================================================================== */
     footer {
       padding: 48px 0;
@@ -1170,38 +1170,38 @@
           </div>
         </article>
 
-        <!-- Project 4: Dixit (v4) -->
+        <!-- Project 4: Dixit (Dikshu) -->
         <article class="project-card hud-frame" data-category="ai">
           <div>
             <div class="proj-header">
-              <h3 class="proj-title">Dixit (v4)</h3>
-              <span class="proj-badge">Android • Python</span>
+              <h3 class="proj-title">Dixit (Dikshu)</h3>
+              <span class="proj-badge">Android &amp; Desktop • Flet + SSE</span>
             </div>
             <p class="proj-summary">
-              <strong>Dixit — Conversational Companion App (Python, Flet, Gemini API):</strong> Built a standalone mobile and desktop chat application in Python and Flet featuring a dynamic, real-time aging AI persona with clean Roman-script Hinglish humor, <em>CID</em>-inspired wit, and practical, street-smart advice. Implemented a custom animated three-dot wave typing indicator, local JSON chat persistence with reset support, system-adaptive light/dark theming, multi-model Gemini API fallback with retry handling, and environment-based secret loading via <code>.env</code>.
+              <strong>Dixit (Dikshu) — Modular Conversational Companion App (Python, Flet, Gemini SSE):</strong> Architected across <code>main.py</code>, <code>persona.py</code>, <code>media.py</code>, and <code>storage.py</code> with live SSE streaming (<code>streamGenerateContent?alt=sse</code>), real-time age calculation from Feb 25, 1999 in natural Hinglish, CID Case Report mode, multi-attachment photo/PDF/DOCX/text/voice-note handling, in-app <code>ft.Audio</code> voice playback, one-tap network retry, and a searchable Memory Vault with JSON backup/restore.
             </p>
             <div class="proj-tradeoff">
-              <strong>Key Engineering Decision:</strong> Designed structured system-instruction guardrails and local state persistence so the app preserves authentic regional tone and chat context across restarts.
+              <strong>Key Engineering Decision:</strong> Paired SSE chunk streaming and pooled <code>requests.Session()</code> with bounded 10-turn context, background <code>asyncio.to_thread</code> media encoding, and a dynamic Flet UI (content-sized bubbles, <code>ft.Markdown</code>, collapsible attachment drawer, and Mic/Send morphing) for responsive mobile and desktop execution.
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
-              <span class="tech-pill">Flet</span>
-              <span class="tech-pill">Gemini API</span>
-              <span class="tech-pill">Hinglish Dialect</span>
-              <span class="tech-pill">Local State Persistence</span>
+              <span class="tech-pill">Flet (Android &amp; Desktop)</span>
+              <span class="tech-pill">Gemini SSE Streaming</span>
+              <span class="tech-pill">ft.Audio &amp; Voice Notes</span>
+              <span class="tech-pill">Memory Vault + JSON Backup</span>
             </div>
             <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
           </div>
 
-          <div class="pipeline-box" aria-label="Dixit v4 4-Step Pipeline">
-            <div class="pipeline-title"><span>RUNTIME // DIXIT_V4</span><span>STATEFUL_MOBILE</span></div>
-            <div class="node"><span>1. User Prompt Input</span><span>Flet Mobile UI</span></div>
+          <div class="pipeline-box" aria-label="Dixit 4-Step Pipeline">
+            <div class="pipeline-title"><span>RUNTIME // DIXIT_MODULAR</span><span>SSE_STREAMING</span></div>
+            <div class="node"><span>1. Drawer &amp; Media Ingest</span><span>media.py + ft.Audio</span></div>
             <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>2. Context &amp; Memory Load</span><span>Local State Store</span></div>
+            <div class="node"><span>2. Persona &amp; Memory Vault</span><span>persona.py + storage.py</span></div>
             <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>3. Dialect &amp; Persona Lock</span><span>Hinglish</span></div>
+            <div class="node"><span>3. Live SSE Stream &amp; Retry</span><span>streamGenerateContent</span></div>
             <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>4. Model Response &amp; Save</span><span>Gemini API + Disk</span></div>
+            <div class="node"><span>4. Markdown UI &amp; Backup</span><span>main.py + JSON Store</span></div>
           </div>
         </article>
 
@@ -1415,7 +1415,7 @@
 
   <script>
     /* ==========================================================================
-       1. THEME TOGGLE (DARK CYBER-HUD <-> LIGHT SCHEMATIC)
+1. THEME TOGGLE (DARK CYBER-HUD <-> LIGHT SCHEMATIC)
        ========================================================================== */
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -1426,7 +1426,7 @@
     });
 
     /* ==========================================================================
-       2. COPY EMAIL WITH TOAST NOTIFICATION
+2. COPY EMAIL WITH TOAST NOTIFICATION
        ========================================================================== */
     const copyBtn = document.getElementById('copyEmailBtn');
     const toast = document.getElementById('toast');
@@ -1460,7 +1460,7 @@
     });
 
     /* ==========================================================================
-       3. PROJECT CATEGORY FILTERING
+3. PROJECT CATEGORY FILTERING
        ========================================================================== */
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
@@ -1480,7 +1480,7 @@
     });
 
     /* ==========================================================================
-       4. PROMPT ENGINEERING LAB CONSOLE
+4. PROMPT ENGINEERING LAB CONSOLE
        ========================================================================== */
     const promptOutputs = {
       zeroshot: `<span class="badge-fail">[PROMPT — NAIVE ZERO-SHOT]</span>
@@ -1523,7 +1523,7 @@ System: Extract ONLY explicitly stated facts. Normalize durations to integer mon
     });
 
     /* ==========================================================================
-       5. FILTER ALCHEMIST INTERACTIVE CANVAS & COMMAND HISTORY STACK
+5. FILTER ALCHEMIST INTERACTIVE CANVAS & COMMAND HISTORY STACK
        ========================================================================== */
     const canvas = document.getElementById('filterCanvas');
     const ctx = canvas.getContext('2d');
@@ -1638,7 +1638,7 @@ System: Extract ONLY explicitly stated facts. Normalize durations to integer mon
     }
 
     /* ==========================================================================
-       6. HERO AMBIENT NODE-NETWORK CANVAS (ZERO EXTERNAL DEPENDENCIES)
+6. HERO AMBIENT NODE-NETWORK CANVAS (ZERO EXTERNAL DEPENDENCIES)
        ========================================================================== */
     const heroCanvas = document.getElementById('heroCanvas');
     const hCtx = heroCanvas.getContext('2d');
