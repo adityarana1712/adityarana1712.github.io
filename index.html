@@ -1171,39 +1171,39 @@
         </article>
 
         <!-- Project 4: Dixit (Dikshu) -->
-        <article class="project-card hud-frame" data-category="ai">
-          <div>
-            <div class="proj-header">
-              <h3 class="proj-title">Dixit (Dikshu)</h3>
-              <span class="proj-badge">Android &amp; Desktop • Flet + SSE</span>
+          <article class="project-card hud-frame" data-category="ai">
+            <div>
+              <div class="proj-header">
+                <h3 class="proj-title">Dixit (Dikshu)</h3>
+                <span class="proj-badge">Android &amp; Desktop • Flet + SSE</span>
+              </div>
+              <p class="proj-summary">
+                <strong>Dixit (Dikshu) — Modular Conversational Companion App (Python, Flet, Gemini SSE):</strong> Architected across <code>main.py</code>, <code>persona.py</code>, <code>media.py</code>, and <code>storage.py</code> with cancellable live SSE streaming (<code>streamGenerateContent?alt=sse</code>), real-time age calculation from Feb 25, 1999 in natural Hinglish, CID Case Report mode, multi-attachment photo/PDF/DOCX/text/voice-note handling, in-app <code>ft.Audio</code> playback with single-player guard, in-chat search with Markdown transcript export, one-tap retry, and a Memory Vault featuring inline editing, auto-suggest, and JSON backup/restore.
+              </p>
+              <div class="proj-tradeoff">
+                <strong>Key Engineering Decision:</strong> Paired cancellable SSE chunk streaming and pooled <code>requests.Session()</code> with bounded 10-turn context, background <code>asyncio.to_thread</code> media encoding, mojibake repair, and key-anchored viewport scrolling inside a redesigned Flet UI for responsive mobile and desktop execution.
+              </div>
+              <div class="tech-stack">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Flet (Android &amp; Desktop)</span>
+                <span class="tech-pill">Gemini SSE Streaming</span>
+                <span class="tech-pill">ft.Audio &amp; Voice Notes</span>
+                <span class="tech-pill">Memory Vault + JSON Backup</span>
+              </div>
+              <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
             </div>
-            <p class="proj-summary">
-              <strong>Dixit (Dikshu) — Modular Conversational Companion App (Python, Flet, Gemini SSE):</strong> Architected across <code>main.py</code>, <code>persona.py</code>, <code>media.py</code>, and <code>storage.py</code> with live SSE streaming (<code>streamGenerateContent?alt=sse</code>), real-time age calculation from Feb 25, 1999 in natural Hinglish, CID Case Report mode, multi-attachment photo/PDF/DOCX/text/voice-note handling, in-app <code>ft.Audio</code> voice playback, one-tap network retry, and a searchable Memory Vault with JSON backup/restore.
-            </p>
-            <div class="proj-tradeoff">
-              <strong>Key Engineering Decision:</strong> Paired SSE chunk streaming and pooled <code>requests.Session()</code> with bounded 10-turn context, background <code>asyncio.to_thread</code> media encoding, and a dynamic Flet UI (content-sized bubbles, <code>ft.Markdown</code>, collapsible attachment drawer, and Mic/Send morphing) for responsive mobile and desktop execution.
-            </div>
-            <div class="tech-stack">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">Flet (Android &amp; Desktop)</span>
-              <span class="tech-pill">Gemini SSE Streaming</span>
-              <span class="tech-pill">ft.Audio &amp; Voice Notes</span>
-              <span class="tech-pill">Memory Vault + JSON Backup</span>
-            </div>
-            <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
-          </div>
 
-          <div class="pipeline-box" aria-label="Dixit 4-Step Pipeline">
-            <div class="pipeline-title"><span>RUNTIME // DIXIT_MODULAR</span><span>SSE_STREAMING</span></div>
-            <div class="node"><span>1. Drawer &amp; Media Ingest</span><span>media.py + ft.Audio</span></div>
-            <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>2. Persona &amp; Memory Vault</span><span>persona.py + storage.py</span></div>
-            <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>3. Live SSE Stream &amp; Retry</span><span>streamGenerateContent</span></div>
-            <div class="arrow"><span>↓</span></div>
-            <div class="node"><span>4. Markdown UI &amp; Backup</span><span>main.py + JSON Store</span></div>
-          </div>
-        </article>
+            <div class="pipeline-box" aria-label="Dixit 4-Step Pipeline">
+              <div class="pipeline-title"><span>RUNTIME // DIXIT_V10</span><span>SSE_STREAMING</span></div>
+              <div class="node"><span>1. Drawer &amp; Media Ingest</span><span>media.py + ft.Audio</span></div>
+              <div class="arrow"><span>↓</span></div>
+              <div class="node"><span>2. Persona &amp; Memory Vault</span><span>persona.py + storage.py</span></div>
+              <div class="arrow"><span>↓</span></div>
+              <div class="node"><span>3. Cancellable SSE &amp; Retry</span><span>streamGenerateContent</span></div>
+              <div class="arrow"><span>↓</span></div>
+              <div class="node"><span>4. Anchored UI &amp; Export</span><span>main.py + JSON/MD Store</span></div>
+            </div>
+          </article>
 
         <!-- Project 5: AI Story & Document Narration Studio -->
         <article class="project-card hud-frame" data-category="ai">
