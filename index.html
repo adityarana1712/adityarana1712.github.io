@@ -1171,6 +1171,7 @@
         </article>
 
         <!-- Project 4: Dixit (Dikshu) -->
+         
         <article class="project-card hud-frame" data-category="ai">
           <div>
             <div class="proj-header">
@@ -1178,21 +1179,32 @@
               <span class="proj-badge">Android &amp; Desktop • Flet + SSE</span>
             </div>
             <p class="proj-summary">
-              <strong>Dixit (Dikshu) — Modular Conversational Companion App (Python, Flet, Gemini SSE):</strong> Architected across <code>main.py</code>, <code>persona.py</code>, <code>media.py</code>, and <code>storage.py</code> with cancellable live SSE streaming (<code>streamGenerateContent?alt=sse</code>), a live stream telemetry HUD (TTFC, approximate token count, and characters/sec), multi-lens reply modes (<code>Normal</code>, <code>CID Dossier</code>, <code>Roast</code>, <code>TL;DR</code>, <code>Action Plan</code>), real-time age calculation from Feb 25, 1999 in natural Hinglish, and time-aware prompt starters. Supports up to 15 multi-format attachments (photos, PDF/DOCX/text/code docs, and voice notes), in-app <code>ft.Audio</code> playback with single-player guard and stop control, in-chat search with <code>▲ / ▼</code> match jumping, one-tap copy and <code>.md</code> transcript export, one-tap retry, and a relevance-ranked Memory Vault with inline editing, auto-suggest, and JSON backup/restore.
+              <strong>Dixit (Dikshu) — Modular Conversational Companion App (Python, Flet, Gemini SSE):</strong> Architected across <code>main.py</code>, <code>persona.py</code>, <code>media.py</code>, and <code>storage.py</code> with cancellable live SSE streaming (<code>streamGenerateContent?alt=sse</code>), a live stream telemetry HUD (TTFC, approximate token count, and characters/sec), per-lens generation tuning across five reply modes (<code>Normal</code>, <code>CID Dossier</code>, <code>Roast</code>, <code>TL;DR</code>, <code>Action Plan</code>), real-time age calculation from Feb 25, 1999 in natural Hinglish, and time-aware prompt starters. Supports up to 15 guarded multi-format attachments (photos, PDF/DOCX/text/code docs, and voice notes with upfront type &amp; size validation), in-app <code>ft.Audio</code> playback with single-player guard and stop control, message starring with a starred-only filter, in-chat search with <code>▲ / ▼</code> match jumping, a persistent offline/retry draft queue, one-tap copy and <code>.md</code> transcript export, and a relevance-ranked Memory Vault with conflict/dedup checks, inline editing, auto-suggest, and JSON backup/restore.
             </p>
             <div class="proj-tradeoff">
-              <strong>Key Engineering Decision:</strong> Combined relevance-ranked memory retrieval and smart character/media-budgeted context selection with cancellable SSE chunk streaming, pooled <code>requests.Session()</code> recovery, mojibake sanitization, and key-anchored bottom scrolling to keep mobile and desktop interactions responsive without payload bloat.
+              <strong>Key Engineering Decision:</strong> Combined atomic temp-file + <code>os.replace</code> JSON persistence, upfront attachment guardrails, and a persistent draft queue with relevance-ranked memory retrieval, smart character/media-budgeted context, and cancellable SSE streaming so mobile and desktop sessions stay resilient even across network drops or abrupt restarts.
             </div>
             <div class="tech-stack">
               <span class="tech-pill">Python</span>
               <span class="tech-pill">Flet (Android &amp; Desktop)</span>
-              <span class="tech-pill">Gemini SSE &amp; Telemetry</span>
-              <span class="tech-pill">Multi-Lens &amp; Smart Context</span>
-              <span class="tech-pill">Memory Vault &amp; MD Export</span>
+              <span class="tech-pill">Per-Lens SSE &amp; Telemetry</span>
+              <span class="tech-pill">Atomic JSON &amp; Draft Queue</span>
+              <span class="tech-pill">Memory Dedup &amp; Starred Filter</span>
             </div>
             <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Source on GitHub ↗</a>
           </div>
 
+          <div class="pipeline-box" aria-label="Dixit 4-Step Pipeline">
+            <div class="pipeline-title"><span>RUNTIME // DIXIT_V13</span><span>ATOMIC_RESILIENT</span></div>
+            <div class="node"><span>1. Guardrails &amp; Lens Tuning</span><span>media.py + persona.py</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>2. Dedup Vault &amp; Context</span><span>rank_memories + budget</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>3. Cancellable SSE + Queue</span><span>TTFC HUD + draft_queue</span></div>
+            <div class="arrow"><span>↓</span></div>
+            <div class="node"><span>4. Stars, Search &amp; MD Export</span><span>atomic JSON + main.py</span></div>
+          </div>
+        
           <div class="pipeline-box" aria-label="Dixit 4-Step Pipeline">
             <div class="pipeline-title"><span>RUNTIME // DIXIT_V12</span><span>SSE_TELEMETRY</span></div>
             <div class="node"><span>1. Lens, Starters &amp; Media</span><span>persona.py + media.py</span></div>
