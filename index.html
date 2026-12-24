@@ -292,7 +292,7 @@
   <header>
     <div class="container nav-inner">
       <div class="brand-group">
-        <a href="#" class="brand">aditya<span>.rana</span> // AI_LAB_v20</a>
+        <a href="#" class="brand">aditya<span>.rana</span> // AI_LAB_v20.1</a>
         <span class="pill-badge hide-sm"><span class="dot" style="width:6px;height:6px;"></span>VIBE-CODED • VERIFIED</span>
         <span class="pill-badge hide-sm" id="visitorBadge" style="color:var(--accent);">👁 <span id="visitorCount">local</span> views</span>
       </div>
@@ -338,7 +338,7 @@
             <div class="kpi-cell"><div class="kpi-val">7.67</div><div class="kpi-lbl">MCA CGPA</div></div>
             <div class="kpi-cell"><div class="kpi-val">8.37</div><div class="kpi-lbl">BCA CGPA</div></div>
             <div class="kpi-cell"><div class="kpi-val">6</div><div class="kpi-lbl">SHIPPED BUILDS</div></div>
-            <div class="kpi-cell"><div class="kpi-val">v20.0</div><div class="kpi-lbl">DIXIT RELEASE</div></div>
+            <div class="kpi-cell"><div class="kpi-val">v20.1</div><div class="kpi-lbl">DIXIT RELEASE</div></div>
           </div>
           <div class="stack-cloud">
             <span class="tech-pill">Gemini SSE</span>
@@ -369,12 +369,12 @@
         <div class="card hud-frame">
           <div class="card-top"><span class="card-tag">MULTI-TIER FALLBACKS</span><span class="card-idx">02</span></div>
           <h3>Zero-Dead-End Media</h3>
-          <p>Routes scene generation across Imagen, optional <code>FLUX.1-schnell</code>, and layered Pillow atmospheric landscapes with widescreen lightbox previews.</p>
+          <p>Routes scene generation across Imagen, optional <code>FLUX.1-schnell</code>, courthouse/dusk silhouettes, and layered Pillow landscapes with caption presets and pruning.</p>
         </div>
         <div class="card hud-frame">
           <div class="card-top"><span class="card-tag">STATE &amp; EVALS</span><span class="card-idx">03</span></div>
           <h3>Hardened Persistence</h3>
-          <p>Combines atomic temp-file JSON writes, conflict-checked memories, shadow recall archives, and deterministic Pandas FinOps checks.</p>
+          <p>Combines atomic schema-v21 JSON writes, conflict-checked memories, shadow recall archives, draft backoff queues, and deterministic Pandas FinOps checks.</p>
         </div>
       </div>
     </section>
@@ -394,26 +394,28 @@
           <div>
             <div class="proj-head">
               <h3 class="proj-title">Dixit (Dikshu) — Multimodal Companion</h3>
-              <span class="proj-badge">v20.0.0 • Flet SSE + Scene Gen</span>
+              <span class="proj-badge">v20.1.0 • Build 21 • Flet SSE</span>
             </div>
             <p class="proj-summary">
-              Modular Python/Flet app with cancellable Gemini SSE streaming, TTFC/token telemetry, 5 reply lenses, Memory Vault, Recall Archive Inspector, and mood-aware image generation.
+              Modular Python/Flet companion (<code>persona.py</code>, <code>media.py</code>, <code>storage.py</code>, <code>main.py</code>) with cancellable Gemini SSE streaming, TTFC/token HUD, <code>finishReason</code> auto-continuation, 5 reply lenses, follow-up chips, voice recording/playback, in-chat search &amp; star jump, draft backoff queue, active check-ins (quiet hours &amp; 2h snooze), Memory Vault, and Recall Archive Inspector (restore &amp; forget).
             </p>
             <div class="proj-tradeoff">
-              <strong>Architecture Note:</strong> Direct bubble posting + concurrency-guarded <code>scene_gen_state</code> + offline Pillow ridge/glow fallback.
+              <strong>v20.1.0 Additions:</strong> Early image-request routing, <code>build_scene_caption_preset()</code> captions, <code>courtroom-dusk</code> colonnade fallback, schema-v21 backups, and <code>prune_orphaned_scene_images()</code> cleanup + widescreen lightbox.
             </div>
             <div class="tech-stack">
-              <span class="tech-pill">Python</span><span class="tech-pill">Flet 1.1.3</span><span class="tech-pill">Gemini SSE</span><span class="tech-pill">Imagen / FLUX</span><span class="tech-pill">Pillow</span>
+              <span class="tech-pill">Python</span><span class="tech-pill">Flet 1.1.3</span><span class="tech-pill">Gemini SSE</span><span class="tech-pill">Imagen / FLUX</span><span class="tech-pill">Pillow</span><span class="tech-pill">Schema v21</span>
             </div>
             <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Repo ↗</a>
           </div>
           <div class="pipeline-box">
-            <div class="pipeline-title"><span>RUNTIME // DIXIT_V20</span><span>ACTIVE</span></div>
-            <div class="node"><span>1. Mood &amp; Intent Router</span><span>persona.py</span></div>
+            <div class="pipeline-title"><span>RUNTIME // DIXIT_V20_1</span><span>TAGGED</span></div>
+            <div class="node"><span>1. Intent, Lens &amp; Captions</span><span>persona.py</span></div>
             <div class="arrow">↓</div>
-            <div class="node"><span>2. Imagen / FLUX / Pillow</span><span>media.py</span></div>
+            <div class="node"><span>2. Imagen / FLUX / Dusk Art</span><span>media.py</span></div>
             <div class="arrow">↓</div>
-            <div class="node"><span>3. Atomic v20 Vault + Recall</span><span>storage.py</span></div>
+            <div class="node"><span>3. v21 Vault, Recall &amp; Prune</span><span>storage.py</span></div>
+            <div class="arrow">↓</div>
+            <div class="node"><span>4. SSE, Search &amp; Voice UI</span><span>main.py</span></div>
           </div>
         </article>
 
@@ -608,7 +610,7 @@
 
     // Local visitor counter fallback (no external tracker dependency)
     try {
-      const key = 'dixit_portfolio_visits_v20';
+      const key = 'dixit_portfolio_visits_v20_1';
       const next = (parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1;
       localStorage.setItem(key, String(next));
       document.getElementById('visitorCount').textContent = String(next);
