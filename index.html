@@ -9,21 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050811;
-      --bg-elevated: #0a1020;
-      --surface: rgba(13, 21, 38, 0.78);
-      --surface-solid: #0d1526;
-      --border: rgba(125, 211, 252, 0.16);
+      --bg: #070c17;
+      --bg-elevated: #0f172a;
+      --surface: rgba(16, 26, 46, 0.82);
+      --surface-solid: #111b2e;
+      --border: rgba(56, 189, 248, 0.18);
       --border-strong: rgba(56, 189, 248, 0.65);
-      --grid-line: rgba(56, 189, 248, 0.045);
-      --text: #f8fafc;
+      --grid-line: rgba(56, 189, 248, 0.04);
+      --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-secondary: #a78bfa;
+      --accent-secondary: #2563eb;
       --accent-emerald: #34d399;
-      --accent-glow: rgba(56, 189, 248, 0.16);
-      --accent-shadow: 0 18px 46px -12px rgba(56, 189, 248, 0.25);
-      --terminal-header: #080e1a;
+      --accent-amber: #f59e0b;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --accent-shadow: 0 18px 46px -12px rgba(2, 132, 199, 0.28);
+      --terminal-header: #0b1220;
       --danger: #fb7185;
       --font-display: 'Space Grotesk', 'Inter', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,7 +36,7 @@
     [data-theme="light"] {
       --bg: #f4f7fb;
       --bg-elevated: #e8eef6;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.9);
       --surface-solid: #ffffff;
       --border: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(2, 132, 199, 0.55);
@@ -43,8 +44,9 @@
       --text: #0f172a;
       --text-muted: #475569;
       --accent: #0284c7;
-      --accent-secondary: #7c3aed;
+      --accent-secondary: #2563eb;
       --accent-emerald: #059669;
+      --accent-amber: #d97706;
       --accent-glow: rgba(2, 132, 199, 0.12);
       --accent-shadow: 0 14px 32px -10px rgba(2, 132, 199, 0.18);
       --terminal-header: #e9eff7;
@@ -57,8 +59,8 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(680px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 55%),
-        radial-gradient(ellipse 80% 45% at 85% 0%, rgba(167, 139, 250, 0.12), transparent 60%),
+        radial-gradient(680px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.13), transparent 55%),
+        radial-gradient(ellipse 80% 45% at 85% 0%, rgba(37, 99, 235, 0.13), transparent 60%),
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
@@ -98,27 +100,27 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      border-radius: 20px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
     .hud-frame::before, .hud-frame::after {
       content: "";
       position: absolute;
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
     }
-    .hud-frame::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); border-top-left-radius: 16px; }
-    .hud-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent-secondary); border-right: 2px solid var(--accent-secondary); border-bottom-right-radius: 16px; }
+    .hud-frame::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); border-top-left-radius: 18px; }
+    .hud-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent-secondary); border-right: 2px solid var(--accent-secondary); border-bottom-right-radius: 18px; }
     .hud-frame:hover { border-color: var(--border-strong); box-shadow: var(--accent-shadow); transform: translateY(-2px); }
-    .hud-frame:hover::before, .hud-frame:hover::after { width: 18px; height: 18px; }
+    .hud-frame:hover::before, .hud-frame:hover::after { width: 16px; height: 16px; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -151,7 +153,7 @@
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .theme-btn, .menu-btn {
       background: var(--surface-solid); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 12px; border-radius: 9px; cursor: pointer; font-family: var(--font-mono); font-size: 0.76rem;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer; font-family: var(--font-mono); font-size: 0.76rem;
     }
     .theme-btn:hover, .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
     .menu-btn { display: none; }
@@ -168,9 +170,9 @@
     }
 
     .hero-wrapper { position: relative; border-bottom: 1px solid var(--border); overflow: hidden; }
-    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.65; }
-    .hero { padding: 74px 0 66px; position: relative; z-index: 2; display: grid; grid-template-columns: 1.45fr 0.9fr; gap: 28px; align-items: center; }
-    @media (max-width: 940px) { .hero { grid-template-columns: 1fr; padding: 52px 0 46px; } }
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.6; }
+    .hero { padding: 72px 0 64px; position: relative; z-index: 2; display: grid; grid-template-columns: 1.45fr 0.9fr; gap: 28px; align-items: center; }
+    @media (max-width: 940px) { .hero { grid-template-columns: 1fr; padding: 50px 0 44px; } }
 
     .kicker {
       display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
@@ -181,16 +183,16 @@
 
     h1 { font-family: var(--font-display); font-size: clamp(2.15rem, 4.5vw, 3.45rem); line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 18px; }
     h1 .highlight {
-      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-secondary) 55%, var(--accent-emerald) 100%);
+      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-secondary) 60%, var(--accent-emerald) 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-sub { font-size: 1.04rem; color: var(--text-muted); max-width: 680px; margin-bottom: 22px; }
+    .hero-sub { font-size: 1.04rem; color: var(--text-muted); max-width: 680px; margin-bottom: 20px; }
     .spec-strip {
       display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
     }
     .spec-chip {
-      padding: 5px 10px; border-radius: 8px;
+      padding: 5px 10px; border-radius: 9px;
       background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
       border: 1px solid var(--border);
     }
@@ -198,7 +200,7 @@
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 11px;
       font-family: var(--font-mono); font-weight: 500; font-size: 0.8rem; cursor: pointer;
       border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all 0.2s ease;
     }
@@ -250,15 +252,15 @@
     .proj-badge { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-glow); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); }
     .proj-summary { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px; }
     .proj-summary strong { color: var(--text); }
-    .proj-tradeoff { background: color-mix(in srgb, var(--bg) 82%, transparent); border-left: 3px solid var(--accent-secondary); padding: 12px 15px; border-radius: 0 10px 10px 0; font-size: 0.87rem; margin-bottom: 16px; color: var(--text-muted); }
+    .proj-tradeoff { background: color-mix(in srgb, var(--bg) 82%, transparent); border-left: 3px solid var(--accent-amber); padding: 12px 15px; border-radius: 0 12px 12px 0; font-size: 0.87rem; margin-bottom: 16px; color: var(--text-muted); }
     .proj-tradeoff strong { color: var(--text); }
     .tech-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
-    .tech-pill { font-family: var(--font-mono); font-size: 0.73rem; padding: 4px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); }
+    .tech-pill { font-family: var(--font-mono); font-size: 0.73rem; padding: 4px 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); }
 
-    .pipeline-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-family: var(--font-mono); font-size: 0.78rem; }
+    .pipeline-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-family: var(--font-mono); font-size: 0.78rem; }
     .pipeline-title { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; }
     .pipeline-title span:last-child { color: var(--accent-emerald); }
-    .node { background: var(--surface-solid); border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .node { background: var(--surface-solid); border: 1px solid var(--border); padding: 9px 12px; border-radius: 9px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .node span:last-child { color: var(--accent); font-size: 0.72rem; text-align: right; }
     .arrow { display: flex; justify-content: center; align-items: center; height: 18px; color: var(--accent); font-size: 0.8rem; }
 
@@ -271,15 +273,15 @@
     .term-dot.red { background: #ef4444; } .term-dot.amber { background: #f59e0b; } .term-dot.green { background: #10b981; }
     .lab-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
     .lab-tabs { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
-    .tab-btn { flex: 1; min-width: 150px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
+    .tab-btn { flex: 1; min-width: 150px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text-muted); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
     .tab-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
-    .code-console { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-family: var(--font-mono); font-size: 0.78rem; min-height: 220px; white-space: pre-wrap; line-height: 1.55; }
+    .code-console { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 16px; font-family: var(--font-mono); font-size: 0.78rem; min-height: 220px; white-space: pre-wrap; line-height: 1.55; }
     .badge-fail { color: var(--danger); font-weight: 700; }
     .badge-pass { color: var(--accent-emerald); font-weight: 700; }
-    .canvas-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; margin: 14px 0; }
+    .canvas-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 14px; text-align: center; margin: 14px 0; }
     canvas#filterCanvas { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto; border: 1px solid var(--border); }
     .sandbox-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .mini-btn { padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 0.74rem; cursor: pointer; }
+    .mini-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 0.74rem; cursor: pointer; }
     .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -307,7 +309,7 @@
   <header>
     <div class="container nav-inner">
       <div class="brand-group">
-        <a href="#" class="brand">aditya<span>.rana</span> // AI_LAB_v20.1.2</a>
+        <a href="#" class="brand">aditya<span>.rana</span> // AI_LAB_v20.2.0</a>
         <span class="pill-badge hide-sm"><span class="dot" style="width:6px;height:6px;"></span>PY_COMPILE • GREEN</span>
         <span class="pill-badge hide-sm" id="visitorBadge" style="color:var(--accent);">👁 <span id="visitorCount">local</span> views</span>
       </div>
@@ -331,7 +333,7 @@
         <div>
           <div class="kicker">
             <span class="dot"></span>
-            <span>LLM PAIR-PROGRAMMING • SSE STREAMING • VAULT TRIM &amp; OVERFLOW UI</span>
+            <span>OBSIDIAN &amp; CYAN UI • VAULT HEALTH DIGEST • DRAFT BACKOFF QUEUE</span>
           </div>
           <h1>
             AI-Native Builder &amp; Python Engineer shipping <span class="highlight">vibe-coded systems</span> with real guardrails.
@@ -340,10 +342,10 @@
             MCA graduate (7.67 CGPA) who treats AI pair-programming as a force multiplier—rapidly prototyping Flet SSE apps, multi-tier image pipelines, OpenCV vision tools, and Pandas FinOps agents, then hardening every build locally.
           </p>
           <div class="spec-strip">
-            <span class="spec-chip"><strong>HEAD</strong> e06f8cf</span>
-            <span class="spec-chip"><strong>PRUNE</strong> min_chars=12 • Jaccard 0.72</span>
-            <span class="spec-chip"><strong>APPBAR</strong> PopupMenuButton</span>
-            <span class="spec-chip"><strong>STORAGE</strong> Local-first JSON</span>
+            <span class="spec-chip"><strong>HEAD</strong> 580ebf7</span>
+            <span class="spec-chip"><strong>DIGEST</strong> capacity • dup • short</span>
+            <span class="spec-chip"><strong>QUEUE</strong> ready/waiting backoff</span>
+            <span class="spec-chip"><strong>FLET</strong> AppBar &amp; Menu patched</span>
           </div>
           <div class="cta-row">
             <a href="#projects" class="btn btn-primary">Inspect Systems ↓</a>
@@ -354,18 +356,18 @@
         </div>
 
         <aside class="hud-frame hero-bento">
-          <div class="bento-head"><span>TELEMETRY // STACK</span><span style="color:var(--accent-emerald);">e06f8cf</span></div>
+          <div class="bento-head"><span>TELEMETRY // STACK</span><span style="color:var(--accent-emerald);">580ebf7</span></div>
           <div class="kpi-grid">
             <div class="kpi-cell"><div class="kpi-val">7.67</div><div class="kpi-lbl">MCA CGPA</div></div>
             <div class="kpi-cell"><div class="kpi-val">8.37</div><div class="kpi-lbl">BCA CGPA</div></div>
             <div class="kpi-cell"><div class="kpi-val">6</div><div class="kpi-lbl">SHIPPED BUILDS</div></div>
-            <div class="kpi-cell"><div class="kpi-val">v20.1.2</div><div class="kpi-lbl">DIXIT RELEASE</div></div>
+            <div class="kpi-cell"><div class="kpi-val">v20.2.0</div><div class="kpi-lbl">DIXIT RELEASE</div></div>
           </div>
           <div class="stack-cloud">
+            <span class="tech-pill">Obsidian UI</span>
+            <span class="tech-pill">Vault Digest</span>
+            <span class="tech-pill">Draft Backoff</span>
             <span class="tech-pill">Gemini SSE</span>
-            <span class="tech-pill">Vault Trim</span>
-            <span class="tech-pill">Flet 1.1.3</span>
-            <span class="tech-pill">Pillow Shaders</span>
             <span class="tech-pill">OpenCV</span>
             <span class="tech-pill">Pandas</span>
           </div>
@@ -389,7 +391,7 @@
         <div class="card hud-frame">
           <div class="card-top"><span class="card-tag">AI PAIR-PROGRAMMING</span><span class="card-idx">01</span></div>
           <h3>High-Velocity Iteration</h3>
-          <p>Moves from idea to working Flet drawers, SSE telemetry HUDs, and procedural renderers in minutes—then verifies every module with <code>py_compile</code> and PowerShell checks.</p>
+          <p>Moves from idea to working Flet pill composers, SSE telemetry HUDs, and procedural renderers in minutes—then verifies every module with <code>py_compile</code> and PowerShell checks.</p>
         </div>
         <div class="card hud-frame">
           <div class="card-top"><span class="card-tag">MULTI-TIER FALLBACKS</span><span class="card-idx">02</span></div>
@@ -399,7 +401,7 @@
         <div class="card hud-frame">
           <div class="card-top"><span class="card-tag">STATE &amp; EVALS</span><span class="card-idx">03</span></div>
           <h3>Hardened Persistence</h3>
-          <p>Combines atomic schema-v21 JSON writes, <code>audit_memory_vault()</code> diagnostics, <code>prune_duplicate_memories()</code>, <code>prune_short_memories()</code>, shadow recall archives, and draft backoff queues.</p>
+          <p>Combines atomic schema-v21 JSON writes, <code>build_memory_vault_digest()</code>, <code>summarize_draft_queue()</code>, shadow recall archives, and lossless feature parity.</p>
         </div>
       </div>
     </section>
@@ -419,28 +421,28 @@
           <div>
             <div class="proj-head">
               <h3 class="proj-title">Dixit (Dikshu) — Multimodal Companion</h3>
-              <span class="proj-badge">v20.1.2 • e06f8cf • Flet SSE</span>
+              <span class="proj-badge">v20.2.0 • 580ebf7 • Obsidian &amp; Cyan</span>
             </div>
             <p class="proj-summary">
               Modular Python/Flet companion (<code>persona.py</code>, <code>media.py</code>, <code>storage.py</code>, <code>main.py</code>) with cancellable Gemini SSE streaming, TTFC/token HUD, <code>finishReason</code> auto-continuation, 5 reply lenses, follow-up chips, voice recording/playback, in-chat search &amp; star jump, draft backoff queue, active check-ins (quiet hours &amp; 2h snooze), Memory Vault, and Recall Archive Inspector (restore &amp; forget).
             </p>
             <div class="proj-tradeoff">
-              <strong>v20.1.2 Update (e06f8cf) + UI Draft:</strong> Added <code>prune_short_memories()</code> (<code>min_chars=12</code>) with <strong>Trim Short</strong> in Memory Vault, bumped <code>pyproject.toml</code> &amp; <code>README.md</code>, and staged <code>build_appbar_overflow_menu()</code> in <code>main.py</code> to declutter mobile AppBar actions (building on v20.1.1 audit/dedup and UTF-8 cleanup).
+              <strong>v20.2.0 Update (580ebf7):</strong> Redesigned UI in Obsidian &amp; Cyan with a floating pill composer, added <code>build_memory_vault_digest()</code> health status inside Memory Vault, added <code>summarize_draft_queue()</code> ready/waiting backoff counts, and fixed Flet <code>AppBar</code> / <code>PopupMenuItem</code> compatibility while keeping full original feature parity.
             </div>
             <div class="tech-stack">
-              <span class="tech-pill">Python</span><span class="tech-pill">Flet 1.1.3</span><span class="tech-pill">Gemini SSE</span><span class="tech-pill">Vault Audit/Dedup/Trim</span><span class="tech-pill">PopupMenuButton</span><span class="tech-pill">Schema v21</span>
+              <span class="tech-pill">Python</span><span class="tech-pill">Flet SSE</span><span class="tech-pill">Obsidian &amp; Cyan</span><span class="tech-pill">Vault Digest</span><span class="tech-pill">Draft Backoff</span><span class="tech-pill">Schema v21</span>
             </div>
             <a href="https://github.com/adityarana1712/dixit-flet-app" target="_blank" rel="noopener noreferrer" class="btn">View Repo ↗</a>
           </div>
           <div class="pipeline-box">
-            <div class="pipeline-title"><span>RUNTIME // DIXIT_V20_1_2</span><span>SHIPPED</span></div>
-            <div class="node"><span>1. Lens, Captions &amp; UTF-8 Guard</span><span>persona.py</span></div>
+            <div class="pipeline-title"><span>RUNTIME // DIXIT_V20_2_0</span><span>PUSHED</span></div>
+            <div class="node"><span>1. Lenses, VIBE_CHIPS &amp; Ranking</span><span>persona.py</span></div>
             <div class="arrow">↓</div>
             <div class="node"><span>2. Imagen / FLUX / Dusk Art</span><span>media.py</span></div>
             <div class="arrow">↓</div>
-            <div class="node"><span>3. Audit, Dedup, Trim &amp; v21</span><span>storage.py</span></div>
+            <div class="node"><span>3. Digest, Queue Summary &amp; v21</span><span>storage.py</span></div>
             <div class="arrow">↓</div>
-            <div class="node"><span>4. SSE, Overflow Bar &amp; Voice</span><span>main.py</span></div>
+            <div class="node"><span>4. Pill Composer, SSE &amp; Menu</span><span>main.py</span></div>
           </div>
         </article>
 
@@ -535,11 +537,11 @@
         <div class="lab-panel hud-frame">
           <div class="terminal-bar">
             <div class="term-dots"><span class="term-dot red"></span><span class="term-dot amber"></span><span class="term-dot green"></span></div>
-            <span>memory_vault_prune.py</span>
+            <span>memory_vault_digest.py</span>
           </div>
           <div class="lab-body">
             <div>
-              <span class="card-tag">VAULT TRIM &amp; PROMPT HARDENING</span>
+              <span class="card-tag">VAULT DIGEST &amp; PROMPT HARDENING</span>
               <h3 style="font-family:var(--font-display);margin:4px 0 8px;">Zero-Shot vs Schema-Locked Output</h3>
               <div class="lab-tabs">
                 <button class="tab-btn active" type="button" data-prompt="zeroshot">1. Naive Zero-Shot</button>
@@ -635,7 +637,7 @@
 
     // Local visitor counter fallback (no external tracker dependency)
     try {
-      const key = 'dixit_portfolio_visits_v20_1_2';
+      const key = 'dixit_portfolio_visits_v20_2_0';
       const next = (parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1;
       localStorage.setItem(key, String(next));
       document.getElementById('visitorCount').textContent = String(next);
@@ -674,7 +676,7 @@
 
     const promptOutputs = {
       zeroshot: `<span class="badge-fail">[NAIVE ZERO-SHOT]</span>\n"Parse: '6-month Python/Pandas intern; built OpenCV & Flet apps.'"\n\n<span class="badge-fail">[FRAGILE OUTPUT]</span>\nCandidate has 6 years with Flask, TensorFlow, and React.`,
-      cot: `<span class="badge-pass">[HARDENED CoT + JSON SCHEMA]</span>\n{\n  "experience_months": 6,\n  "verified_skills": ["Python", "Pandas", "OpenCV", "Flet"],\n  "vault_prune": { "min_chars": 12, "threshold": 0.72 },\n  "hallucinated_items_blocked": true\n}`
+      cot: `<span class="badge-pass">[HARDENED CoT + JSON SCHEMA]</span>\n{\n  "experience_months": 6,\n  "verified_skills": ["Python", "Pandas", "OpenCV", "Flet"],\n  "vault_digest": { "threshold": 0.72, "queue_backoff_s": 15 },\n  "hallucinated_items_blocked": true\n}`
     };
     const promptConsole = document.getElementById('promptConsole');
     promptConsole.innerHTML = promptOutputs.zeroshot;
@@ -695,9 +697,9 @@
     }
     function initCanvasScene() {
       const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      g.addColorStop(0, '#050811'); g.addColorStop(0.55, '#0284c7'); g.addColorStop(1, '#34d399');
+      g.addColorStop(0, '#070c17'); g.addColorStop(0.55, '#2563eb'); g.addColorStop(1, '#38bdf8');
       ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#ffffff'; ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#f1f5f9'; ctx.font = '600 13px "JetBrains Mono", monospace';
       ctx.fillText('FILTER_ALCHEMIST // PIXEL_BUFFER', 32, 84);
       stackSnapshots = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
       stackLabels = ['Original']; stackPointer = 0; renderStackIndicator();
